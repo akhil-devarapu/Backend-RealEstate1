@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1a2533;
+  --muted: #64748b;
+  --primary: #1d4ed8;
+  --border: #dbe4f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #edf2ff, var(--bg));
+}
+
+.hero {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 { margin: 0.4rem 0; max-width: 620px; }
+.eyebrow { margin: 0; color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+.subtext { color: var(--muted); margin: 0; }
+
+.grid {
+  padding: 0 2rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.full { grid-column: 1 / -1; }
+
+.stack { display: grid; gap: 0.6rem; }
+.two-col { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+input, select, button {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: #e6eeff;
+  color: #1e3a8a;
+}
+
+.property-list {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.property {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+
+.property h4 { margin: 0; }
+.property p { margin: 0.25rem 0; color: var(--muted); font-size: 0.92rem; }
+
+#apiOutput {
+  background: #0f172a;
+  color: #dbeafe;
+  padding: 0.75rem;
+  border-radius: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.token-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  min-width: 220px;
+}
+
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-row {
+  margin-top: 0.7rem;
+}

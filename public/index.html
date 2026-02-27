@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Real Estate Platform</p>
+      <h1>Find, list, and manage properties in one place.</h1>
+      <p class="subtext">This frontend connects directly with your existing Express + SQLite backend APIs.</p>
+    </div>
+    <div class="token-card">
+      <h3>Session</h3>
+      <p id="sessionLabel">Not logged in</p>
+      <button id="logoutBtn" class="ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Register</h2>
+      <form id="registerForm" class="stack">
+        <input name="name" placeholder="Full name" required />
+        <input name="email" placeholder="Email" type="email" required />
+        <input name="password" placeholder="Password" type="password" required />
+        <input name="mobile" placeholder="Mobile" required />
+        <select name="userType" required>
+          <option value="">Select user type</option>
+          <option value="buyer">Buyer</option>
+          <option value="seller">Seller</option>
+          <option value="broker">Broker</option>
+          <option value="builder">Builder</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input name="city" placeholder="City" required />
+        <button type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="loginForm" class="stack">
+        <input name="email" placeholder="Email" type="email" required />
+        <input name="password" placeholder="Password" type="password" required />
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <section class="card full">
+      <div class="split">
+        <h2>Browse properties</h2>
+        <button id="refreshBtn" class="ghost">Refresh</button>
+      </div>
+      <div class="search-row">
+        <input id="citySearch" placeholder="Filter by city (client side)" />
+      </div>
+      <div id="propertyList" class="property-list"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Add property (seller/builder only)</h2>
+      <form id="propertyForm" class="stack two-col">
+        <input name="title" placeholder="Title" required />
+        <input name="description" placeholder="Description" required />
+        <input name="price" placeholder="Price" type="number" min="1" required />
+        <input name="location" placeholder="Locality" required />
+        <input name="city" placeholder="City" required />
+        <input name="state" placeholder="State" required />
+        <input name="propertyType" placeholder="Property type" required />
+        <select name="propertyFor" required>
+          <option value="">Property For</option>
+          <option value="sale">Sale</option>
+          <option value="rent">Rent</option>
+        </select>
+        <input name="bedrooms" placeholder="Bedrooms" type="number" min="0" required />
+        <input name="bathrooms" placeholder="Bathrooms" type="number" min="0" required />
+        <input name="area" placeholder="Area (sqft)" type="number" min="1" required />
+        <input name="latitude" placeholder="Latitude" type="number" step="any" required />
+        <input name="longitude" placeholder="Longitude" type="number" step="any" required />
+        <input name="userId" placeholder="User ID (from login response)" type="number" min="1" required />
+        <button type="submit">Post property</button>
+      </form>
+    </section>
+
+    <section class="card full">
+      <h2>API output</h2>
+      <pre id="apiOutput">Ready.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

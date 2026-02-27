@@ -9,6 +9,7 @@ const authMiddleware = require('./middleware/auth');
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.static('public'));
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth', authRoutes);
 const propertyRoutes = require('./routes/propertyRoutes');
@@ -36,9 +37,6 @@ app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ message: 'Something went wrong!', error: err.message });
 });
-app.get("/",(req,res)=>{
-  res.send("running sucesffuly")
-})
 
 // Start Server
 const PORT = process.env.PORT || 5000;
